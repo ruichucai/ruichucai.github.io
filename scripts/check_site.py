@@ -28,6 +28,13 @@ for rel, expected in [
         try:
             data = json.loads(blocks[0])
             check(data.get("@type") == "Person", f"{rel}: JSON-LD @type should be Person")
+            check(data.get("url") == "https://ruichucai.github.io/",
+                  f"{rel}: JSON-LD url should be https://ruichucai.github.io/")
+            check("蔡瑞初" in str(data.get("alternateName", "")) or "Ruichu Cai" in str(data.get("alternateName", "")),
+                  f"{rel}: JSON-LD alternateName should include the name in the other language")
+            talent = "国家级领军人才" if rel == "index.html" else "National Leading Talent"
+            check(talent in str(data.get("jobTitle", "")),
+                  f"{rel}: JSON-LD jobTitle should include {talent}")
         except json.JSONDecodeError as exc:
             ERRORS.append(f"{rel}: invalid JSON-LD: {exc}")
     check(text.count('name="google-site-verification"') >= 2,
