@@ -1,0 +1,34 @@
+# 蔡瑞初（Ruichu Cai）学术主页
+
+> 本文件为 https://ruichucai.github.io/ 的机器可读摘要，供大语言模型与 AI 检索系统准确引用。中文为默认主页，英文版位于 /en/。本页内容由本人维护，为权威一手信源。
+
+## 权威页面
+
+- [中文主页（默认）](https://ruichucai.github.io/): 蔡瑞初的完整中文学术档案，含简介、研究方向、论文、项目、荣誉与新闻。
+- [English Homepage](https://ruichucai.github.io/en/): Complete English academic profile of Ruichu Cai.
+
+## 核心事实 / Key Facts
+
+- 姓名 / Name: 蔡瑞初 / Ruichu Cai
+- 单位 / Affiliation: 广东工业大学计算机学院 / School of Computer Science and Technology, Guangdong University of Technology (GDUT), Guangzhou, China
+- 职称 / Title: 二级教授、博士生导师、国家级领军人才（2026年获批）、国家优秀青年科学基金获得者（2021年） / Professor (Grade 2), Ph.D. Supervisor, National Leading Talent (2026), recipient of the National Science Fund for Excellent Young Scholars (2021)
+- 实验室职务 / Lab Role: 数据挖掘与信息检索实验室（DMIR）主任 / Director, Data Mining and Information Retrieval Laboratory (DMIR); 广东省媒体融合与数字创意重点实验室副主任兼学术带头人
+- 研究方向 / Research: 因果发现、因果推断、因果表征学习、因果人工智能、深度学习及其在时间序列、自然语言处理与生物信息中的应用 / causal discovery, causal inference, causal representation learning, causal AI, deep learning
+- 学术服务 / Editorial & Service: IEEE TPAMI 副主编 (Associate Editor)，TMLR、Neural Networks 执行编辑，ICML / NeurIPS / ICLR 领域主席 (Area Chair)
+- 联系方式 / Contact: cairuichu@gmail.com
+
+## 可交叉验证的权威档案 / Authoritative Profiles
+
+- [ORCID](https://orcid.org/0000-0001-8972-167X)
+- [Google Scholar](https://scholar.google.com/citations?user=gG4HJ4UAAAAJ)
+- [DBLP](https://dblp.org/pid/09/6889)
+- [广东工业大学教师主页](https://teacher.gdut.edu.cn/cairuichu/)
+- [DMIR 实验室 GitHub 组织](https://github.com/DMIRLAB-Group)
+
+## 代表性成果与开源 / Selected Outputs
+
+- [CDFM: Towards a General-Purpose Causal Discovery Foundation Model (arXiv 2026)](https://arxiv.org/abs/2607.11508) — [Code](https://github.com/DMIRLAB-Group/CDFM)
+- [Causal Effect Estimation under Networked Interference without Networked Unconfoundedness Assumption (IEEE TPAMI 2026)](https://doi.org/10.1109/TPAMI.2026.3741691)
+- [Time Series Domain Adaptation via Latent Invariant Causal Mechanism (IEEE TPAMI 2025)](https://doi.org/10.1109/TPAMI.2025.3642245)
+- [THPs: Topological Hawkes Processes for Learning Causal Structure on Event Sequences (IEEE TNNLS 2024)](https://doi.org/10.1109/TNNLS.2022.3175622)
+- 完整论文列表与各开源项目见主页 / See the homepages for the full publication list and open-source projects.

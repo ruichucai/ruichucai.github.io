@@ -35,11 +35,26 @@ for rel, expected in [
             talent = "国家级领军人才" if rel == "index.html" else "National Leading Talent"
             check(talent in str(data.get("jobTitle", "")),
                   f"{rel}: JSON-LD jobTitle should include {talent}")
+            check(data.get("@id") == "https://ruichucai.github.io/#person",
+                  f"{rel}: JSON-LD @id should be https://ruichucai.github.io/#person")
+            check("https://orcid.org/0000-0001-8972-167X" in data.get("sameAs", []),
+                  f"{rel}: JSON-LD sameAs should include ORCID")
         except json.JSONDecodeError as exc:
             ERRORS.append(f"{rel}: invalid JSON-LD: {exc}")
     check(text.count('name="google-site-verification"') >= 2,
           f"{rel}: missing Google Search Console verification meta tags")
     check(bool(re.search(r"<html[^>]*lang=", text, re.I)), f"{rel}: missing <html lang> declaration")
+    for og_prop in ("og:type", "og:title", "og:description", "og:url", "og:image", "og:locale"):
+        check(f'property="{og_prop}"' in text, f"{rel}: missing Open Graph tag {og_prop}")
+    check(f'<meta property="og:url" content="{expected}" />' in text,
+          f"{rel}: og:url should match canonical {expected}")
+    check('name="twitter:card"' in text, f"{rel}: missing Twitter Card tag")
+
+llms_txt = (ROOT / "llms.txt").read_text(encoding="utf-8")
+check("https://ruichucai.github.io/" in llms_txt and "https://ruichucai.github.io/en/" in llms_txt,
+      "llms.txt: missing homepage URLs")
+check("https://orcid.org/0000-0001-8972-167X" in llms_txt,
+      "llms.txt: missing ORCID link")
 
 expected_hreflang = {
     "en": "https://ruichucai.github.io/en/",
