@@ -23,14 +23,25 @@ for rel, expected in [
     check(not re.search(r'<meta\s+name=["\']robots["\']\s+content=["\']noindex', text, re.I),
           f"{rel}: noindex directive conflicts with indexing policy")
     blocks = re.findall(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>', text, re.I | re.S)
-    if rel == "en/index.html":
-        check(len(blocks) == 1, "en/index.html: expected exactly one JSON-LD block")
-        if len(blocks) == 1:
-            try:
-                data = json.loads(blocks[0])
-                check(data.get("@type") == "Person", "en/index.html: JSON-LD @type should be Person")
-            except json.JSONDecodeError as exc:
-                ERRORS.append(f"en/index.html: invalid JSON-LD: {exc}")
+    check(len(blocks) == 1, f"{rel}: expected exactly one JSON-LD block")
+    if len(blocks) == 1:
+        try:
+            data = json.loads(blocks[0])
+            check(data.get("@type") == "Person", f"{rel}: JSON-LD @type should be Person")
+        except json.JSONDecodeError as exc:
+            ERRORS.append(f"{rel}: invalid JSON-LD: {exc}")
+    check(text.count('name="google-site-verification"') >= 2,
+          f"{rel}: missing Google Search Console verification meta tags")
+    check(bool(re.search(r"<html[^>]*lang=", text, re.I)), f"{rel}: missing <html lang> declaration")
+
+expected_hreflang = {
+    "en": "https://ruichucai.github.io/en/",
+    "zh-CN": "https://ruichucai.github.io/",
+    "x-default": "https://ruichucai.github.io/",
+}
+actual_hreflang = dict(re.findall(
+    r'<link\b[^>]*hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)["\']', text, re.I))
+check(actual_hreflang == expected_hreflang, f"{rel}: hreflang mismatch: {actual_hreflang}")
 
 robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -38,6 +49,7 @@ check("Allow: /" in robots and "Sitemap: https://ruichucai.github.io/sitemap.xml
       "robots.txt: expected site-wide crawl allowance and sitemap declaration")
 for url in ("https://ruichucai.github.io/", "https://ruichucai.github.io/en/"):
     check(f"<loc>{url}</loc>" in sitemap, f"sitemap.xml: missing {url}")
+check("/zh-cn/" not in sitemap, "sitemap.xml: noindex redirect page must not be listed")
 
 if ERRORS:
     print("Site checks failed:")
