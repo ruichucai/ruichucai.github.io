@@ -6,8 +6,9 @@
     else fn();
   }
   ready(function () {
-    var isZh = document.documentElement.lang.toLowerCase().indexOf("zh") === 0 ||
-      location.pathname.indexOf("/zh-cn") === 0;
+    var isEn = document.documentElement.lang.toLowerCase().indexOf("en") === 0 ||
+      location.pathname.indexOf("/en/") === 0;
+    var isZh = !isEn;
     var labels = isZh
       ? {search:"搜索论文（标题、作者、期刊或会议）", year:"全部年份", category:"全部研究方向", count:"篇论文", empty:"没有找到匹配的论文。", clear:"清除筛选", more:"展开全部新闻", less:"收起较早新闻"}
       : {search:"Search publications by title, author, venue…", year:"All years", category:"All research areas", count:"publications", empty:"No publications match your filters.", clear:"Clear filters", more:"Show all news", less:"Show fewer news"};
